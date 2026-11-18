@@ -26,6 +26,15 @@ metadata:
     app.kubernetes.io/managed-by: Helm
 automountServiceAccountToken: true
 ---
+# Source: llm-proxy/templates/config-restart.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: config-restart
+  labels:
+    helm.sh/chart: '###DYNAMIC_FIELD###'
+    app.kubernetes.io/version: '###DYNAMIC_FIELD###'
+---
 # Source: llm-proxy/templates/postgres-secret.yaml
 apiVersion: v1
 kind: Secret
@@ -1053,6 +1062,33 @@ data:
   OPENCODE_API_BASE: "https://opencode.ai/zen/go/v1"
   PHOENIQS_API_BASE: "https://maas.phoeniqs.com"
 ---
+# Source: llm-proxy/templates/config-restart.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: config-restart
+rules:
+- apiGroups: ["apps"]
+  resources: ["deployments"]
+  verbs:
+  - get
+  - list
+  - watch
+  - patch
+---
+# Source: llm-proxy/templates/config-restart.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: config-restart
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: config-restart
+subjects:
+- kind: ServiceAccount
+  name: config-restart
+---
 # Source: llm-proxy/charts/litellm/templates/service.yaml
 apiVersion: v1
 kind: Service
@@ -1215,6 +1251,77 @@ spec:
           - key: config.yaml
             path: "config.yaml"
       terminationGracePeriodSeconds: 90
+---
+# Source: llm-proxy/templates/config-restart.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: config-restart
+  labels:
+    helm.sh/chart: '###DYNAMIC_FIELD###'
+    app.kubernetes.io/version: '###DYNAMIC_FIELD###'
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: config-restart
+  template:
+    metadata:
+      annotations:
+        checksum/config-proxy-configmap: '###DYNAMIC_FIELD###'
+        checksum/runtime-env: '###DYNAMIC_FIELD###'
+        checksum/runtime-secrets: '###DYNAMIC_FIELD###'
+        checksum/config: '###DYNAMIC_FIELD###'
+      labels:
+        app: config-restart
+        helm.sh/chart: '###DYNAMIC_FIELD###'
+        app.kubernetes.io/version: '###DYNAMIC_FIELD###'
+    spec:
+      serviceAccountName: config-restart
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: config-restart
+        image: "docker.io/alpine/kubectl:test"
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 1m
+            memory: 1Mi
+          limits:
+            cpu: 1m
+            memory: 5Mi
+        command:
+        - sleep
+        - infinity
+      initContainers:
+      - name: config-restart-run
+        image: "docker.io/alpine/kubectl:test"
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 5m
+            memory: 10Mi
+          limits:
+            cpu: 10m
+            memory: 20Mi
+        args: ["rollout", "restart", "deploy/test-litellm"]
+        env:
+        - name: HOME
+          value: /tmp
 ---
 # Source: llm-proxy/templates/ingress.yaml
 apiVersion: networking.k8s.io/v1

@@ -1,3 +1,5 @@
+configRestart:
+  registry: dockerhub.vshn.net
 litellm:
   db:
     database: litellm_prod

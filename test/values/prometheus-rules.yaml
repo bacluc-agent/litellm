@@ -1,3 +1,5 @@
+configRestart:
+  tag: test
 litellm:
   image:
     tag: test
