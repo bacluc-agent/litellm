@@ -81,6 +81,32 @@ data:
         model_info:
           discoverable: false
         model_name: openrouter-fallback/*
+      - litellm_params:
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+          model: openai/inference-deepseek-v32
+        model_name: swiss/fast
+      - litellm_params:
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+          model: openai/inference-glm5-flash
+        model_name: swiss/coding
+      - model_name: swiss/coding+thinking
+      - litellm_params:
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+          model: openai/inference-apertus-v15-70b-GRC
+        model_name: swiss-phoeniqs/inference-apertus-v15-70b-GRC
+      - litellm_params:
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+          model: openai/inference-apertus-v15-70b
+        model_name: swiss-phoeniqs/inference-apertus-v15-70b
+      - litellm_params:
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+          model: openai/inference-glm5-flash
+        model_name: swiss-phoeniqs/inference-glm5-flash
       - model_name: "chat"
         litellm_params:
           model: "openai/deepseek-v4.1-flash"
@@ -1025,6 +1051,7 @@ metadata:
   name: runtime-env
 data:
   OPENCODE_API_BASE: "https://opencode.ai/zen/go/v1"
+  PHOENIQS_API_BASE: "https://maas.phoeniqs.com"
 ---
 # Source: llm-proxy/charts/litellm/templates/service.yaml
 apiVersion: v1

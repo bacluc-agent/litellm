@@ -20,6 +20,278 @@ litellm:
           api_key: os.environ/OPENROUTER_API_KEY
         model_info:
           discoverable: false
+
+      - model_name: "swiss/fast"
+        litellm_params:
+          model: openai/inference-deepseek-v32
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss/coding"
+        litellm_params:
+          model: openai/inference-glm5-flash
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss/coding+thinking"
+        litellm_params:
+          model: openai/nference-kimi-k3-preview
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss/complex-coding"
+        litellm_params:
+          model: openai/inference-glm5
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss/chat"
+        litellm_params:
+          model: openai/inference-glm5-flash
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss/chat+thinking"
+        litellm_params:
+          model: openai/inference-glm5
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss/embedding"
+        litellm_params:
+          model: openai/inference-qwen3-embedding-8b
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+
+      - model_name: "swiss-phoeniqs/inference-apertus-v15-70b-GRC"
+        litellm_params:
+          model: openai/inference-apertus-v15-70b-GRC
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-apertus-v15-70b"
+        litellm_params:
+          model: openai/inference-apertus-v15-70b
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-bge-m3"
+        litellm_params:
+          model: openai/inference-bge-m3
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-bge-reranker"
+        litellm_params:
+          model: openai/inference-bge-reranker
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-bl"
+        litellm_params:
+          model: openai/inference-bl
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-deepseek-ocr"
+        litellm_params:
+          model: openai/inference-deepseek-ocr
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-deepseek-v32"
+        litellm_params:
+          model: openai/inference-deepseek-v32
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-deepseek-v32-GRC"
+        litellm_params:
+          model: openai/inference-deepseek-v32-GRC
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-deepseek-v4-flash"
+        litellm_params:
+          model: openai/inference-deepseek-v4-flash
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-deepseek-v4-flash-GRC"
+        litellm_params:
+          model: openai/inference-deepseek-v4-flash-GRC
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-deepseek-v4-flash-preview"
+        litellm_params:
+          model: openai/inference-deepseek-v4-flash-preview
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-deepseek-v4-preview"
+        litellm_params:
+          model: openai/inference-deepseek-v4-preview
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOEIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-flix-swissgerman-full"
+        litellm_params:
+          model: openai/inference-flix-swissgerman-full
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-gemma4-31b"
+        litellm_params:
+          model: openai/inference-gemma4-31b
+          api_base: os.environ/PHOENIQS_API_ASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-gemma4-31b-GRC"
+        litellm_params:
+          model: openai/inference-gemma4-31b-GRC
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-glm5"
+        litellm_params:
+          model: openai/inference-glm5
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-glm5-GRC"
+        litellm_params:
+          model: openai/inference-glm5-GRC
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-glm5-flash"
+        litellm_params:
+          model: openai/inference-glm5-flash
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-glm5-flash-GRC"
+        litellm_params:
+          model: openai/inference-glm5-flash-GRC
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-glm5-flash-compact"
+        litellm_params:
+          model: openai/inference-glm5-flash-compact
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-glm5-preview"
+        litellm_params:
+          model: openai/inference-glm5-preview
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-gpt-oss-120b"
+        litellm_params:
+          model: openai/inference-gpt-oss-120b
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-gpt-oss-120b-GRC"
+        litellm_params:
+          model: openai/inference-gpt-oss-120b-GRC
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-granite-33-8b"
+        litellm_params:
+          model: openai/inference-granite-v3-8b
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-granite-emb-278m"
+        litellm_params:
+          model: openai/inference-granite-emb-278m
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-granite-vision-2b"
+        litellm_params:
+          model: openai/inference-granite-vision-2b
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-jina-reranker-v2-base-multilingual"
+        litellm_params:
+          model: openai/inference-jina-reranker-v2-base-multilingual
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-kimi-k3-preview"
+        litellm_params:
+          model: openai/inference-kimi-k3-preview
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-kimi-k3-preview-GRC"
+        litellm_params:
+          model: openai/inference-kimi-k3-preview-GRC
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-llama4-maverick"
+        litellm_params:
+          model: openai/inference-llama4-maverick
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-llama4-maverick-GRC"
+        litellm_params:
+          model: openai/swiss-phoeniqs/inference-llama4-maverick-GRC
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-llama4-scout-17b"
+        litellm_params:
+          model: openai/inference-llama4-scout-17b
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-llama4-scout-17b-GRC"
+        litellm_params:
+          model: openai/inference-llama4-scout-17b-GRC
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-mimo-v26-pro-rl-preview"
+        litellm_params:
+          model: openai/inference-mimo-v26-pro-rl-preview
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-miner-u25"
+        litellm_params:
+          model: openai/inference-miner-u25
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-mistral-v03-7b"
+        litellm_params:
+          model: openai/inference-mistral-v03-7b
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-qwen-image-2512-preview"
+        litellm_params:
+          model: openai/inference-qwen-image-2512-preview
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-qwen-image-preview"
+        litellm_params:
+          model: openai/inference-qwen-image-preview
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-qwen3-8b"
+        litellm_params:
+          model: openai/inference-qwen3-8b
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-qwen3-embedding-8b"
+        litellm_params:
+          model: openai/inference-qwen3-embedding-8b
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-qwen3-reranker-8b"
+        litellm_params:
+          model: openai/inference-qwen3-reranker-8b
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-qwen3-vl-235b"
+        litellm_params:
+          model: openai/inference-qwen3-vl-235b
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-qwen3-vl-235b-GRC"
+        litellm_params:
+          model: openai/inference-qwen3-vl-235b-GRC
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-qwq-32b"
+        litellm_params:
+          model: openai/inference-qwq-32b
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-whisper"
+        litellm_params:
+          model: openai/inference-whisper
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-whisper-large-v3"
+        litellm_params:
+          model: openai/inference-whisper-large-v3
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-z-image-turbo-preview"
+        litellm_params:
+          model: openai/inference-z-image-turbo-preview
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
 wrapperProxyConfigMap:
   create: true
   opencodeModels:

@@ -22,6 +22,34 @@ litellm:
           api_key: os.environ/OPENROUTER_API_KEY
         model_info:
           discoverable: false
+
+      - model_name: "swiss/fast"
+        litellm_params:
+          model: openai/inference-deepseek-v32
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss/coding"
+        litellm_params:
+          model: openai/inference-glm5-flash
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss/coding+thinking"
+
+      - model_name: "swiss-phoeniqs/inference-apertus-v15-70b-GRC"
+        litellm_params:
+          model: openai/inference-apertus-v15-70b-GRC
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-apertus-v15-70b"
+        litellm_params:
+          model: openai/inference-apertus-v15-70b
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
+      - model_name: "swiss-phoeniqs/inference-glm5-flash"
+        litellm_params:
+          model: openai/inference-glm5-flash
+          api_base: os.environ/PHOENIQS_API_BASE
+          api_key: os.environ/PHOENIQS_API_KEY
 wrapperProxyConfigMap:
   create: true
   opencodeModels:
