@@ -33,7 +33,7 @@ litellm:
           api_key: os.environ/PHOENIQS_API_KEY
       - model_name: "swiss/coding+thinking"
         litellm_params:
-          model: openai/nference-kimi-k3-preview
+          model: openai/inference-kimi-k3-preview
           api_base: os.environ/PHOENIQS_API_BASE
           api_key: os.environ/PHOENIQS_API_KEY
       - model_name: "swiss/complex-coding"
