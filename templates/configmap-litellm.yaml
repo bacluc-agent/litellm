@@ -85,30 +85,26 @@ data:
         litellm_params:
           model: "openrouter/openai/text-embedding-3-small"
           api_key: "os.environ/OPENROUTER_API_KEY"
-{{- range $model := .Values.wrapperProxyConfigMap.opencodeModels }}
 
 {{- range $i, $_ := until (20 | int) }}
 {{- $opencodeKey := printf "OPENCODE_%s_API_KEY" ($i | toString) }}
 {{- if and (ne $i 3) (hasKey $.Values.env $opencodeKey) }}
       # for api key rotation without downtime
-      - model_name: "opencode/{{ $model.opencode_model }}"
+      - model_name: "opencode/*"
         litellm_params:
-          model: "openai/{{ $model.opencode_model }}"
-          api_base: "os.environ/OPENCODE_API_BASE"
+          model: "opencode_go/*"
           api_key: "os.environ/{{ $opencodeKey }}"
           extra_headers:
             x-opencode-session: litellm
 {{- end }}
 {{- end }}
-      - model_name: "opencode-fallback/{{ $model.opencode_model }}"
+      - model_name: "opencode-fallback/*"
         litellm_params:
-          model: "openai/{{ $model.opencode_model }}"
-          api_base: "https://opencode.ai/inference/openai/v1"
+          model: "opencode_go/*"
           api_key: "os.environ/OPENCODE_3_API_KEY"
           extra_headers:
             x-opencode-session: litellm
 
-{{- end }}
     router_settings:
 {{- with $config.router_settings }}
 {{ toYaml . | indent 6 }}
