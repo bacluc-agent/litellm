@@ -1,0 +1,10 @@
+configRestart:
+  tag: test
+litellm:
+  image:
+    tag: test
+  proxy_config:
+    general_settings:
+      dangerously_allow_mock_testing_request_params: true
+env:
+  INGRESS_HOSTS: a,b
