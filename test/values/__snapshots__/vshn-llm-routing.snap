@@ -1273,6 +1273,7 @@ spec:
         checksum/config-proxy-configmap: '###DYNAMIC_FIELD###'
         checksum/runtime-env: '###DYNAMIC_FIELD###'
         checksum/runtime-secrets: '###DYNAMIC_FIELD###'
+        "helm.sh/hook": post-upgrade
         checksum/config: '###DYNAMIC_FIELD###'
       labels:
         app: config-restart
