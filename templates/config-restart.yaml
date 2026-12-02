@@ -88,7 +88,11 @@ spec:
             limits:
               cpu: 10m
               memory: 20Mi
-          args: ["rollout", "restart", "deploy/{{ $deployment }}"]
+          command:
+            - "sh"
+            - "-ce"
+            - |
+              timeout 300 kubectl rollout restart deploy/{{ $deployment }}
           env:
             - name: HOME
               value: /tmp
