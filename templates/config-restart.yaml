@@ -28,47 +28,46 @@ subjects:
   - kind: ServiceAccount
     name: config-restart
 ---
-apiVersion: batch/v1
-kind: Job
+apiVersion: v1
+kind: Pod
 metadata:
   name: config-restart
+  labels:
+    app: config-restart
   annotations:
     helm.sh/hook: post-install,post-upgrade,post-rollback
-    helm.sh/hook-delete-policy: before-hook-creation
+    helm.sh/hook-delete-policy: hook-succeeded,before-hook-creation
 spec:
-  backoffLimit: 1
   activeDeadlineSeconds: 300
-  template:
-    spec:
-      restartPolicy: Never
-      serviceAccountName: config-restart
+  restartPolicy: Never
+  serviceAccountName: config-restart
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65532
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: config-restart
+      image: "{{ .Values.configRestart.registry}}/{{ .Values.configRestart.image }}:{{ .Values.configRestart.tag }}"
       securityContext:
-        runAsNonRoot: true
-        runAsUser: 65532
-        seccompProfile:
-          type: RuntimeDefault
-      containers:
-        - name: config-restart
-          image: "{{ .Values.configRestart.registry}}/{{ .Values.configRestart.image }}:{{ .Values.configRestart.tag }}"
-          securityContext:
-            allowPrivilegeEscalation: false
-            capabilities:
-              drop:
-                - ALL
-          resources:
-            requests:
-              cpu: 100m
-              memory: 128Mi
-            limits:
-              cpu: 500m
-              memory: 512Mi
-          command: ["/bin/sh", "-ec"]
-          args:
-            - {{ .Files.Get "files/config-restart.sh" | quote }}
-          env:
-            - name: HOME
-              value: /tmp
-            - name: DEPLOYMENT_NAME
-              value: {{ $deployment | quote }}
-            - name: WATCH_REFS
-              value: {{ join " " .Values.configRestart.watch | quote }}
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+            - ALL
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
+        limits:
+          cpu: 500m
+          memory: 512Mi
+      command: ["/bin/sh", "-ec"]
+      args:
+        - {{ .Files.Get "files/config-restart.sh" | quote }}
+      env:
+        - name: HOME
+          value: /tmp
+        - name: DEPLOYMENT_NAME
+          value: {{ $deployment | quote }}
+        - name: WATCH_REFS
+          value: {{ join " " .Values.configRestart.watch | quote }}

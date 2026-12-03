@@ -1,6 +1,6 @@
 set -eu
 # Roll the deployment when, and only when, the watched ConfigMaps/Secrets
-# changed content since the previous run of this job. The hash is kept as the
+# changed content since the previous run of this hook. The hash is kept as the
 # llm.vshn/config-hash annotation on the deployment itself, which is safe to
 # patch on a running deployment (it does not change the pod template).
 key="llm.vshn/config-hash"
