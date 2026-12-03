@@ -56,11 +56,11 @@ spec:
             - ALL
       resources:
         requests:
-          cpu: 100m
-          memory: 128Mi
+          cpu: 10m
+          memory: 32Mi
         limits:
-          cpu: 500m
-          memory: 512Mi
+          cpu: 250m
+          memory: 256Mi
       command: ["/bin/sh", "-ec"]
       args:
         - {{ .Files.Get "files/config-restart.sh" | quote }}

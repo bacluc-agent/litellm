@@ -540,11 +540,11 @@ spec:
         - ALL
     resources:
       requests:
-        cpu: 100m
-        memory: 128Mi
+        cpu: 10m
+        memory: 32Mi
       limits:
-        cpu: 500m
-        memory: 512Mi
+        cpu: 250m
+        memory: 256Mi
     command: ["/bin/sh", "-ec"]
     args:
     - "set -eu\n# Roll the deployment when, and only when, the watched ConfigMaps/Secrets\n# changed content since the previous run of this hook. The hash is kept as the\n# llm.vshn/config-hash annotation on the deployment itself, which is safe to\n# patch on a running deployment (it does not change the pod template).\nkey=\"llm.vshn/config-hash\"\ncurrent=$(\n  for ref in $WATCH_REFS; do\n    kubectl get \"$ref\" -o jsonpath='{.data}' --ignore-not-found\n  done | sha256sum | cut -d' ' -f1\n)\nprevious=$(kubectl get \"deploy/$DEPLOYMENT_NAME\" -o jsonpath=\"{.metadata.annotations.llm\\.vshn/config-hash}\" --ignore-not-found)\nif [ \"$current\" != \"$previous\" ]; then\n  kubectl rollout restart \"deploy/$DEPLOYMENT_NAME\"\nfi\nkubectl annotate \"deploy/$DEPLOYMENT_NAME\" \"$key=$current\" --overwrite\n"
