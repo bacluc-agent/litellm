@@ -91,12 +91,17 @@ kind: Role
 metadata:
   name: config-restart
 rules:
-- apiGroups: ["apps"]
-  resources: ["deployments"]
+- apiGroups: [""]
+  resources:
+  - configmaps
+  - secrets
   verbs:
   - get
-  - list
-  - watch
+- apiGroups: ["apps"]
+  resources:
+  - deployments
+  verbs:
+  - get
   - patch
 ---
 # Source: llm-proxy/templates/config-restart.yaml
@@ -278,82 +283,6 @@ spec:
           - key: config.yaml
             path: "config.yaml"
       terminationGracePeriodSeconds: 90
----
-# Source: llm-proxy/templates/config-restart.yaml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: config-restart
-  labels:
-    helm.sh/chart: '###DYNAMIC_FIELD###'
-    app.kubernetes.io/version: '###DYNAMIC_FIELD###'
-spec:
-  replicas: 1
-  strategy:
-    type: Recreate
-  selector:
-    matchLabels:
-      app: config-restart
-  template:
-    metadata:
-      annotations:
-        checksum/config-proxy-configmap: '###DYNAMIC_FIELD###'
-        checksum/runtime-env: '###DYNAMIC_FIELD###'
-        checksum/runtime-secrets: '###DYNAMIC_FIELD###'
-        "helm.sh/hook": post-upgrade
-        checksum/config: '###DYNAMIC_FIELD###'
-      labels:
-        app: config-restart
-        helm.sh/chart: '###DYNAMIC_FIELD###'
-        app.kubernetes.io/version: '###DYNAMIC_FIELD###'
-    spec:
-      serviceAccountName: config-restart
-      securityContext:
-        runAsNonRoot: true
-        runAsUser: 65532
-        seccompProfile:
-          type: RuntimeDefault
-      containers:
-      - name: config-restart
-        image: "docker.io/alpine/kubectl:test"
-        securityContext:
-          allowPrivilegeEscalation: false
-          capabilities:
-            drop:
-            - ALL
-        resources:
-          requests:
-            cpu: 1m
-            memory: 1Mi
-          limits:
-            cpu: 1m
-            memory: 5Mi
-        command:
-        - sleep
-        - infinity
-      initContainers:
-      - name: config-restart-run
-        image: "docker.io/alpine/kubectl:test"
-        securityContext:
-          allowPrivilegeEscalation: false
-          capabilities:
-            drop:
-            - ALL
-        resources:
-          requests:
-            cpu: 5m
-            memory: 10Mi
-          limits:
-            cpu: 10m
-            memory: 20Mi
-        command:
-        - "sh"
-        - "-ce"
-        - |
-          timeout 300 kubectl rollout restart deploy/test-litellm
-        env:
-        - name: HOME
-          value: /tmp
 ---
 # Source: llm-proxy/templates/ingress.yaml
 apiVersion: networking.k8s.io/v1
@@ -551,6 +480,68 @@ spec:
     - "set -e\necho \"\U0001F50D Testing ServiceMonitor configuration...\"\n\n# Check if ServiceMonitor exists\nif ! kubectl get servicemonitor test-litellm -n rabbitmq &>/dev/null; then\n  echo \"❌ ServiceMonitor not found\"\n  exit 1\nfi\necho \"✅ ServiceMonitor exists\"\n\n# Get ServiceMonitor YAML\nSM=$(kubectl get servicemonitor test-litellm -n rabbitmq -o yaml)\n\n# Test endpoint configuration\nENDPOINT_PORT=$(echo \"$SM\" | grep -A 5 \"endpoints:\" | grep \"port:\" | awk '{print $2}')\nif [ \"$ENDPOINT_PORT\" != \"http\" ]; then\n  echo \"❌ Endpoint port mismatch. Expected: http, Got: $ENDPOINT_PORT\"\n  exit 1\nfi\necho \"✅ Endpoint port is correctly set to: $ENDPOINT_PORT\"\n\n# Test endpoint path\nENDPOINT_PATH=$(echo \"$SM\" | grep -A 5 \"endpoints:\" | grep \"path:\" | awk '{print $2}')\nif [ \"$ENDPOINT_PATH\" != \"/metrics/\" ]; then\n  echo \"❌ Endpoint path mismatch. Expected: /metrics/, Got: $ENDPOINT_PATH\"\n  exit 1\nfi\necho \"✅ Endpoint path is correctly set to: $ENDPOINT_PATH\"\n\n# Test interval\nINTERVAL=$(echo \"$SM\" | grep \"interval:\" | awk '{print $2}')\nif [ \"$INTERVAL\" != \"15s\" ]; then\n  echo \"❌ Interval mismatch. Expected: 15s, Got: $INTERVAL\"\n  exit 1\nfi\necho \"✅ Interval is correctly set to: $INTERVAL\"\n\n# Test scrapeTimeout\nTIMEOUT=$(echo \"$SM\" | grep \"scrapeTimeout:\" | awk '{print $2}')\nif [ \"$TIMEOUT\" != \"10s\" ]; then\n  echo \"❌ ScrapeTimeout mismatch. Expected: 10s, Got: $TIMEOUT\"\n  exit 1\nfi\necho \"✅ ScrapeTimeout is correctly set to: $TIMEOUT\"\n\n# Test scheme\nSCHEME=$(echo \"$SM\" | grep \"scheme:\" | awk '{print $2}')\nif [ \"$SCHEME\" != \"http\" ]; then\n  echo \"❌ Scheme mismatch. Expected: http, Got: $SCHEME\"\n  exit 1\nfi\necho \"✅ Scheme is correctly set to: $SCHEME\"\n# Test default namespace selector (should be release namespace)\nif ! echo \"$SM\" | grep -A 5 \"namespaceSelector:\" | grep -q \"rabbitmq\"; then\n  echo \"❌ Release namespace rabbitmq not found in namespaceSelector\"\n  exit 1\nfi\necho \"✅ Default namespace selector set to release namespace: rabbitmq\"\n\n# Test selector labels match the service\necho \"\U0001F50D Checking selector labels match service...\"\nSVC_LABELS=$(kubectl get svc test-litellm -n rabbitmq -o jsonpath='{.metadata.labels}')\necho \"Service labels: $SVC_LABELS\"\necho \"✅ Selector labels validation passed\"\n\necho \"\"\necho \"\U0001F389 All ServiceMonitor tests passed successfully!\"\n"
   serviceAccountName: test-litellm
   restartPolicy: Never
+---
+# Source: llm-proxy/templates/config-restart.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: config-restart
+  labels:
+    app: config-restart
+    helm.sh/chart: '###DYNAMIC_FIELD###'
+    app.kubernetes.io/version: '###DYNAMIC_FIELD###'
+  annotations:
+    helm.sh/hook: post-install, post-upgrade, post-rollback
+    helm.sh/hook-delete-policy: hook-succeeded, before-hook-creation
+spec:
+  activeDeadlineSeconds: 300
+  restartPolicy: Never
+  serviceAccountName: config-restart
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65532
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+  - name: config-restart
+    image: "docker.io/alpine/kubectl:test"
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+    resources:
+      requests:
+        cpu: 10m
+        memory: 32Mi
+      limits:
+        cpu: 250m
+        memory: 256Mi
+    command: ["/bin/sh", "-ec"]
+    args:
+    - |
+      #!/bin/sh
+
+      set -eu
+
+      key="llm.vshn/config-hash"
+      current=$(
+        for ref in $WATCH_REFS; do
+          kubectl get "$ref" -o jsonpath='{.data}' --ignore-not-found
+        done | sha256sum | cut -d' ' -f1
+      )
+      previous=$(kubectl get "deploy/$DEPLOYMENT_NAME" -o jsonpath="{.metadata.annotations.llm\.vshn/config-hash}" --ignore-not-found)
+      if [ "$current" != "$previous" ] && [ "$previous" != "" ]; then
+        kubectl rollout restart "deploy/$DEPLOYMENT_NAME"
+      fi
+      kubectl annotate "deploy/$DEPLOYMENT_NAME" "$key=$current" --overwrite
+    env:
+    - name: HOME
+      value: /tmp
+    - name: DEPLOYMENT_NAME
+      value: "test-litellm"
+    - name: WATCH_REFS
+      value: "configmap/litellm-config configmap/runtime-env secret/runtime-secrets"
 ---
 # Source: llm-proxy/charts/litellm/templates/migrations-job.yaml
 # This job runs the Prisma migrations for the LiteLLM DB.
