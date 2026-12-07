@@ -37,22 +37,19 @@ data:
 {{- end }}
       - model_name: "chat"
         litellm_params:
-          model: "openai/deepseek-v4.1-flash"
-          api_base: "os.environ/OPENCODE_API_BASE"
+          model: "opencode_go/deepseek-v4.1-flash"
           api_key: "os.environ/OPENCODE_1_API_KEY"
           extra_headers:
             x-opencode-session: litellm
       - model_name: "chat+thinking"
         litellm_params:
-          model: "openai/deepseek-v4-pro"
-          api_base: "os.environ/OPENCODE_API_BASE"
+          model: "opencode_go/deepseek-v4-pro"
           api_key: "os.environ/OPENCODE_1_API_KEY"
           extra_headers:
             x-opencode-session: litellm
       - model_name: "web-research"
         litellm_params:
-          model: "openai/deepseek-v4.1-flash"
-          api_base: "os.environ/OPENCODE_API_BASE"
+          model: "opencode_go/deepseek-v4.1-flash"
           api_key: "os.environ/OPENCODE_1_API_KEY"
           extra_headers:
             x-opencode-session: litellm
@@ -62,22 +59,19 @@ data:
           api_key: "os.environ/OPENROUTER_API_KEY"
       - model_name: "coding"
         litellm_params:
-          model: "openai/deepseek-v4.1-flash"
-          api_base: "os.environ/OPENCODE_API_BASE"
+          model: "opencode_go/deepseek-v4.1-flash"
           api_key: "os.environ/OPENCODE_1_API_KEY"
           extra_headers:
             x-opencode-session: litellm
       - model_name: "coding+thinking"
         litellm_params:
-          model: "openai/glm-5.3"
-          api_base: "os.environ/OPENCODE_API_BASE"
+          model: "opencode_go/glm-5.3"
           api_key: "os.environ/OPENCODE_1_API_KEY"
           extra_headers:
             x-opencode-session: litellm
       - model_name: "complex-coding"
         litellm_params:
-          model: "openai/kimi-k3.1-pro"
-          api_base: "os.environ/OPENCODE_API_BASE"
+          model: "opencode_go/kimi-k3.1-pro"
           api_key: "os.environ/OPENCODE_1_API_KEY"
           extra_headers:
             x-opencode-session: litellm
