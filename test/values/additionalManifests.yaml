@@ -1,0 +1,11 @@
+env:
+  INGRESS_HOSTS: a,b
+additionalManifests:
+  test-configmap: |
+    apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      name: {{ .Release.Name }}-additional-manifest
+      namespace: {{ .Release.Namespace }}
+    data:
+      key: value

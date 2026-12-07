@@ -133,3 +133,7 @@ prometheusRule:
           severity: info
 wrapperProxyConfigMap:
   create: false
+
+# Additional manifests rendered into the release, keyed by resource name.
+# Each value is a Helm template (multi-line string) rendered with tpl.
+additionalManifests: {}
