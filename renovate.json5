@@ -57,7 +57,7 @@
       "groupName": "litellm",
       "internalChecksFilter": "flexible",
       "group": {
-        "branchPrefix": "litellm-{{{newMajor}}}.{{{newMinor}}}.{{{newPatch}}}",
+        "branchTopic": "litellm-{{{newMajor}}}.{{{newMinor}}}.{{{newPatch}}}",
       }
     }
   ],
