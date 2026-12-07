@@ -1,0 +1,4 @@
+{{- range $name, $manifest := .Values.additionalManifests }}
+---
+  {{- tpl $manifest $ | nindent 0 }}
+{{- end }}
