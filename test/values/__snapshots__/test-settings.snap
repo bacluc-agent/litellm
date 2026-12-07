@@ -301,6 +301,7 @@ spec:
         checksum/config-proxy-configmap: '###DYNAMIC_FIELD###'
         checksum/runtime-env: '###DYNAMIC_FIELD###'
         checksum/runtime-secrets: '###DYNAMIC_FIELD###'
+        "helm.sh/hook": post-upgrade
         checksum/config: '###DYNAMIC_FIELD###'
       labels:
         app: config-restart
@@ -346,7 +347,11 @@ spec:
           limits:
             cpu: 10m
             memory: 20Mi
-        args: ["rollout", "restart", "deploy/test-litellm"]
+        command:
+        - "sh"
+        - "-ce"
+        - |
+          timeout 300 kubectl rollout restart deploy/test-litellm
         env:
         - name: HOME
           value: /tmp
