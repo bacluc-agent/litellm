@@ -71,9 +71,11 @@ data:
     litellm_settings:
       callbacks:
       - prometheus
+      log_raw_request_response: false
       require_auth_for_metrics_endpoint: false
       success_callback:
       - otel
+      turn_off_message_logging: true
     model_list: []
     router_settings: {}
 ---

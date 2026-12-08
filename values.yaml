@@ -35,6 +35,8 @@ litellm:
     general_settings:
       store_model_in_db: true
     litellm_settings:
+      turn_off_message_logging: true
+      log_raw_request_response: false
       require_auth_for_metrics_endpoint: false
       success_callback: ["otel"]
       callbacks:
