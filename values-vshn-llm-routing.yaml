@@ -116,7 +116,7 @@ litellm:
         litellm_params:
           model: openai/inference-deepseek-v4-preview
           api_base: os.environ/PHOENIQS_API_BASE
-          api_key: os.environ/PHOEIQS_API_KEY
+          api_key: os.environ/PHOENIQS_API_KEY
       - model_name: "swiss-phoeniqs/inference-flix-swissgerman-full"
         litellm_params:
           model: openai/inference-flix-swissgerman-full
@@ -125,7 +125,7 @@ litellm:
       - model_name: "swiss-phoeniqs/inference-gemma4-31b"
         litellm_params:
           model: openai/inference-gemma4-31b
-          api_base: os.environ/PHOENIQS_API_ASE
+          api_base: os.environ/PHOENIQS_API_BASE
           api_key: os.environ/PHOENIQS_API_KEY
       - model_name: "swiss-phoeniqs/inference-gemma4-31b-GRC"
         litellm_params:
@@ -172,7 +172,7 @@ litellm:
           model: openai/inference-gpt-oss-120b-GRC
           api_base: os.environ/PHOENIQS_API_BASE
           api_key: os.environ/PHOENIQS_API_KEY
-      - model_name: "swiss-phoeniqs/inference-granite-33-8b"
+      - model_name: "swiss-phoeniqs/inference-granite-v3-8b"
         litellm_params:
           model: openai/inference-granite-v3-8b
           api_base: os.environ/PHOENIQS_API_BASE
@@ -209,7 +209,7 @@ litellm:
           api_key: os.environ/PHOENIQS_API_KEY
       - model_name: "swiss-phoeniqs/inference-llama4-maverick-GRC"
         litellm_params:
-          model: openai/swiss-phoeniqs/inference-llama4-maverick-GRC
+          model: openai/inference-llama4-maverick-GRC
           api_base: os.environ/PHOENIQS_API_BASE
           api_key: os.environ/PHOENIQS_API_KEY
       - model_name: "swiss-phoeniqs/inference-llama4-scout-17b"
