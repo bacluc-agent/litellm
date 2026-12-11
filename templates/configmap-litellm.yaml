@@ -35,22 +35,26 @@ data:
 {{- with $config.model_list }}
 {{ toYaml . | indent 6 }}
 {{- end }}
+      # litellm's opencode_go param list omits params the backend may accept; drop instead of 400 (litellm >=1.112 forwards reasoning_effort itself)
       - model_name: "chat"
         litellm_params:
           model: "opencode_go/deepseek-v4.1-flash"
           api_key: "os.environ/OPENCODE_1_API_KEY"
+          drop_params: true
           extra_headers:
             x-opencode-session: litellm
       - model_name: "chat+thinking"
         litellm_params:
           model: "opencode_go/deepseek-v4-pro"
           api_key: "os.environ/OPENCODE_1_API_KEY"
+          drop_params: true
           extra_headers:
             x-opencode-session: litellm
       - model_name: "web-research"
         litellm_params:
           model: "opencode_go/deepseek-v4.1-flash"
           api_key: "os.environ/OPENCODE_1_API_KEY"
+          drop_params: true
           extra_headers:
             x-opencode-session: litellm
       - model_name: "fast"
@@ -61,18 +65,21 @@ data:
         litellm_params:
           model: "opencode_go/deepseek-v4.1-flash"
           api_key: "os.environ/OPENCODE_1_API_KEY"
+          drop_params: true
           extra_headers:
             x-opencode-session: litellm
       - model_name: "coding+thinking"
         litellm_params:
           model: "opencode_go/glm-5.3"
           api_key: "os.environ/OPENCODE_1_API_KEY"
+          drop_params: true
           extra_headers:
             x-opencode-session: litellm
       - model_name: "complex-coding"
         litellm_params:
           model: "opencode_go/kimi-k3.1-pro"
           api_key: "os.environ/OPENCODE_1_API_KEY"
+          drop_params: true
           extra_headers:
             x-opencode-session: litellm
       - model_name: "embedding"
@@ -88,6 +95,7 @@ data:
         litellm_params:
           model: "opencode_go/*"
           api_key: "os.environ/{{ $opencodeKey }}"
+          drop_params: true
           extra_headers:
             x-opencode-session: litellm
 {{- end }}
@@ -96,6 +104,7 @@ data:
         litellm_params:
           model: "opencode_go/*"
           api_key: "os.environ/OPENCODE_3_API_KEY"
+          drop_params: true
           extra_headers:
             x-opencode-session: litellm
 
