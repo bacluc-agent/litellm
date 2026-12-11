@@ -177,6 +177,11 @@ data:
           drop_params: true
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          # OpenCode Go quota exhaustion is a monthly 429; the default 5s cooldown
+          # re-picks the exhausted key almost immediately. One hour bounds wasted
+          # attempts without hiding the key if the quota resets early.
+          cooldown_time: 3600
       # for api key rotation without downtime
       - model_name: "opencode/*"
         litellm_params:
@@ -185,6 +190,11 @@ data:
           drop_params: true
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          # OpenCode Go quota exhaustion is a monthly 429; the default 5s cooldown
+          # re-picks the exhausted key almost immediately. One hour bounds wasted
+          # attempts without hiding the key if the quota resets early.
+          cooldown_time: 3600
       # for api key rotation without downtime
       - model_name: "opencode/*"
         litellm_params:
@@ -193,6 +203,11 @@ data:
           drop_params: true
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          # OpenCode Go quota exhaustion is a monthly 429; the default 5s cooldown
+          # re-picks the exhausted key almost immediately. One hour bounds wasted
+          # attempts without hiding the key if the quota resets early.
+          cooldown_time: 3600
       # for api key rotation without downtime
       - model_name: "opencode/*"
         litellm_params:
@@ -201,6 +216,11 @@ data:
           drop_params: true
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          # OpenCode Go quota exhaustion is a monthly 429; the default 5s cooldown
+          # re-picks the exhausted key almost immediately. One hour bounds wasted
+          # attempts without hiding the key if the quota resets early.
+          cooldown_time: 3600
       - model_name: "opencode-fallback/*"
         litellm_params:
           model: "opencode_go/*"
