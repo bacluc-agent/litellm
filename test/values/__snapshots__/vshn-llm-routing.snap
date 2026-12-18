@@ -210,6 +210,7 @@ data:
             x-opencode-session: litellm
 
     router_settings:
+      cooldown_time: 60
       fallbacks:
         - "opencode/glm-5.3-flash":
             - "openrouter-fallback/z-ai/glm-5.3-flash"
