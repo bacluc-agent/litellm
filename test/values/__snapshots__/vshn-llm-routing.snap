@@ -70,6 +70,7 @@ data:
       LITELLM_DISABLE_NO_REDIS_WARNING: true
       OTEL_EXPORTER: console
     general_settings:
+      enforce_fallback_model_access: false
       master_key: os.environ/PROXY_MASTER_KEY
       store_model_in_db: true
     litellm_settings:
