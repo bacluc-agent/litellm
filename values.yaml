@@ -6,7 +6,7 @@ configRestart:
   registry: docker.io
   image: alpine/kubectl
   # renovate: datasource=docker depName=docker.io/alpine/kubectl
-  tag: 1.37.2@sha256:02791a008d526a0b2ca9edc9692d86933b4a164e64d1c012eb46e30fca18d818
+  tag: 1.37.3@sha256:b35b0e25edaaa9ca3c2d2bd08a19a26983d82dfb82ab9e287f3c9610d0b5eb3d
   watch:
     - configmap/litellm-config
     - configmap/runtime-env
