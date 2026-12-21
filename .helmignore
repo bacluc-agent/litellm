@@ -1,3 +1,9 @@
+/.git
 /.github
+/.env
+/.env.example
+/local
+/compose.yaml
+/compose.multi.yaml
 /scripts
 /test

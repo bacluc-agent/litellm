@@ -1,0 +1,61 @@
+name: litellm-local
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: litellm
+      POSTGRES_PASSWORD: litellm
+      POSTGRES_DB: litellm_prod
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U litellm -d litellm_prod"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  migrate:
+    image: ghcr.io/berriai/litellm:1.112.3@sha256:316c6ca078b508527a05db43293262aef49b13b1e018259c7628bfc9f5c25799
+    command: ["python", "litellm/proxy/prisma_migration.py"]
+    working_dir: /app
+    environment:
+      DATABASE_URL: postgresql://litellm:litellm@postgres:5432/litellm_prod
+      DISABLE_SCHEMA_UPDATE: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  litellm:
+    image: ghcr.io/berriai/litellm:1.112.3@sha256:316c6ca078b508527a05db43293262aef49b13b1e018259c7628bfc9f5c25799
+    command: ["--config", "/etc/litellm/config.yaml"]
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: "4000"
+      DATABASE_URL: postgresql://litellm:litellm@postgres:5432/litellm_prod
+      DISABLE_SCHEMA_UPDATE: "true"
+    volumes:
+      - ./local/config.yaml:/etc/litellm/config.yaml:ro
+    ports:
+      - "127.0.0.1:4000:4000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:4000/health/readiness', timeout=5)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+volumes:
+  postgres-data:

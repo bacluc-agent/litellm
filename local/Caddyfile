@@ -1,0 +1,9 @@
+:4000 {
+	reverse_proxy litellm-1:4000 litellm-2:4000 {
+		lb_policy round_robin
+		health_uri /health/readiness
+		health_interval 5s
+		health_timeout 2s
+		header_down X-Upstream {http.reverse_proxy.upstream.hostport}
+	}
+}
