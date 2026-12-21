@@ -70,6 +70,7 @@ data:
       LITELLM_DISABLE_NO_REDIS_WARNING: true
       OTEL_EXPORTER: console
     general_settings:
+      enforce_fallback_model_access: false
       master_key: os.environ/PROXY_MASTER_KEY
       store_model_in_db: true
     litellm_settings:
@@ -177,6 +178,8 @@ data:
           drop_params: true
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          cooldown_time: 3600
       # for api key rotation without downtime
       - model_name: "opencode/*"
         litellm_params:
@@ -185,6 +188,8 @@ data:
           drop_params: true
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          cooldown_time: 3600
       # for api key rotation without downtime
       - model_name: "opencode/*"
         litellm_params:
@@ -193,6 +198,8 @@ data:
           drop_params: true
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          cooldown_time: 3600
       # for api key rotation without downtime
       - model_name: "opencode/*"
         litellm_params:
@@ -201,6 +208,8 @@ data:
           drop_params: true
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          cooldown_time: 3600
       - model_name: "opencode-fallback/*"
         litellm_params:
           model: "opencode_go/*"
@@ -208,8 +217,11 @@ data:
           drop_params: true
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          cooldown_time: 3600
 
     router_settings:
+      max_fallbacks: 10
       fallbacks:
         - "opencode/glm-5.3-flash":
             - "openrouter-fallback/z-ai/glm-5.3-flash"
@@ -282,16 +294,16 @@ data:
             - "opencode-fallback/hy3"
         - "chat":
             - "opencode/deepseek-v4.1-flash"
-            - "opencode/deepseek-glm-5.3-flash"
+            - "opencode/glm-5.3-flash"
             - "opencode/kimi-k2.7-code"
-            - "opencode/qwen-3.8-flash"
+            - "opencode/qwen3.8-flash"
             - "opencode/claude-haiku-5-5"
             - "openrouter-fallback/deepseek/deepseek-v4.1-flash"
             - "opencode-fallback/deepseek-v4.1-flash"
         - "chat+thinking":
             - "opencode/deepseek-v4-pro"
-            - "opencode/deepseek-glm-5.3"
-            - "opencode/qwen-3.8"
+            - "opencode/glm-5.3"
+            - "opencode/qwen3.8-max"
             - "opencode-fallback/deepseek-v4-pro"
             - "openrouter-fallback/deepseek/deepseek-v4-pro-0813"
         - "web-research":
@@ -304,16 +316,16 @@ data:
             - "openrouter/deepseek/deepseek-v3.2"
         - "coding":
             - "opencode/deepseek-v4.1-flash"
-            - "opencode/deepseek-glm-5.3-flash"
+            - "opencode/glm-5.3-flash"
             - "opencode/kimi-k2.7-code"
-            - "opencode/qwen-3.8-flash"
+            - "opencode/qwen3.8-flash"
             - "opencode/claude-haiku-5-5"
             - "openrouter-fallback/deepseek/deepseek-v4.1-flash"
             - "opencode-fallback/deepseek-v4.1-flash"
         - "coding+thinking":
             - "opencode/deepseek-v4-pro"
-            - "opencode/deepseek-glm-5.3"
-            - "opencode/qwen-3.8"
+            - "opencode/glm-5.3"
+            - "opencode/qwen3.8-max"
             - "openrouter-fallback/deepseek/deepseek-v4-pro-0813"
             - "opencode-fallback/deepseek-v4-pro"
         - "complex-coding":
@@ -512,7 +524,7 @@ spec:
         resources:
           limits:
             cpu: 2
-            memory: 3Gi
+            memory: 4Gi
           requests:
             cpu: 10m
             memory: 1000Mi

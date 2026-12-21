@@ -11,6 +11,6 @@ appVersion: "v1.109.1@sha256:11175975a3093e05e92faee2fe2fe3412a3ae2fcaa849eb0fe2
 
 dependencies:
   - name: litellm-helm
-    version: 1.109.1
+    version: 1.110.4
     repository: oci://ghcr.io/berriai
     alias: litellm

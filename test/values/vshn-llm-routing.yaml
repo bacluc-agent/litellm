@@ -9,10 +9,14 @@ litellm:
     name: litellm-config
 
   proxy_config:
+    general_settings:
+      enforce_fallback_model_access: false
     litellm_settings:
       # it seems litellm strips the whole path of api_base for model discovery and sends the request to <host>/models
       # this is unusable.
       check_provider_endpoint: false
+    router_settings:
+      max_fallbacks: 10
     model_list:
       - model_name: "openrouter/*"
         litellm_params:
