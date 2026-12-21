@@ -209,6 +209,7 @@ data:
           cooldown_time: 3600
 
     router_settings:
+      max_fallbacks: 10
       fallbacks:
         - "opencode/glm-5.3-flash":
             - "openrouter-fallback/z-ai/glm-5.3-flash"
