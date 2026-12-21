@@ -170,6 +170,8 @@ data:
           api_key: "os.environ/OPENCODE_1_API_KEY"
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          cooldown_time: 3600
       # for api key rotation without downtime
       - model_name: "opencode/*"
         litellm_params:
@@ -177,6 +179,8 @@ data:
           api_key: "os.environ/OPENCODE_2_API_KEY"
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          cooldown_time: 3600
       # for api key rotation without downtime
       - model_name: "opencode/*"
         litellm_params:
@@ -184,6 +188,8 @@ data:
           api_key: "os.environ/OPENCODE_4_API_KEY"
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          cooldown_time: 3600
       # for api key rotation without downtime
       - model_name: "opencode/*"
         litellm_params:
@@ -191,12 +197,16 @@ data:
           api_key: "os.environ/OPENCODE_6_API_KEY"
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          cooldown_time: 3600
       - model_name: "opencode-fallback/*"
         litellm_params:
           model: "opencode_go/*"
           api_key: "os.environ/OPENCODE_3_API_KEY"
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          cooldown_time: 3600
 
     router_settings:
       fallbacks:

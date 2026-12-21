@@ -90,6 +90,8 @@ data:
           api_key: "os.environ/{{ $opencodeKey }}"
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          cooldown_time: 3600
 {{- end }}
 {{- end }}
       - model_name: "opencode-fallback/*"
@@ -98,6 +100,8 @@ data:
           api_key: "os.environ/OPENCODE_3_API_KEY"
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          cooldown_time: 3600
 
     router_settings:
 {{- with $config.router_settings }}
