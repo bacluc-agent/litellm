@@ -61,10 +61,11 @@ litellm:
         - ALL
     seccompProfile:
       type: RuntimeDefault
+  # ~4Gi per worker; litellm-helm gets OOMKilled below that (see subchart values comment)
   resources:
     limits:
       cpu: 2
-      memory: 3Gi
+      memory: 4Gi
     requests:
       cpu: 10m
       memory: 1000Mi

@@ -117,16 +117,16 @@ data:
 {{- end }}
         - "chat":
             - "opencode/deepseek-v4.1-flash"
-            - "opencode/deepseek-glm-5.3-flash"
+            - "opencode/glm-5.3-flash"
             - "opencode/kimi-k2.7-code"
-            - "opencode/qwen-3.8-flash"
+            - "opencode/qwen3.8-flash"
             - "opencode/claude-haiku-5-5"
             - "openrouter-fallback/deepseek/deepseek-v4.1-flash"
             - "opencode-fallback/deepseek-v4.1-flash"
         - "chat+thinking":
             - "opencode/deepseek-v4-pro"
-            - "opencode/deepseek-glm-5.3"
-            - "opencode/qwen-3.8"
+            - "opencode/glm-5.3"
+            - "opencode/qwen3.8-max"
             - "opencode-fallback/deepseek-v4-pro"
             - "openrouter-fallback/deepseek/deepseek-v4-pro-0813"
         - "web-research":
@@ -139,16 +139,16 @@ data:
             - "openrouter/deepseek/deepseek-v3.2"
         - "coding":
             - "opencode/deepseek-v4.1-flash"
-            - "opencode/deepseek-glm-5.3-flash"
+            - "opencode/glm-5.3-flash"
             - "opencode/kimi-k2.7-code"
-            - "opencode/qwen-3.8-flash"
+            - "opencode/qwen3.8-flash"
             - "opencode/claude-haiku-5-5"
             - "openrouter-fallback/deepseek/deepseek-v4.1-flash"
             - "opencode-fallback/deepseek-v4.1-flash"
         - "coding+thinking":
             - "opencode/deepseek-v4-pro"
-            - "opencode/deepseek-glm-5.3"
-            - "opencode/qwen-3.8"
+            - "opencode/glm-5.3"
+            - "opencode/qwen3.8-max"
             - "openrouter-fallback/deepseek/deepseek-v4-pro-0813"
             - "opencode-fallback/deepseek-v4-pro"
         - "complex-coding":
