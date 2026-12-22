@@ -152,20 +152,6 @@ ingress:
           name: nonexistent-service
           port:
             number: 9999
-    - path: /.well-known/litellm-ui-config
-      pathType: Prefix
-      backend:
-        service:
-          name: nonexistent-service
-          port:
-            number: 9999
-    - path: /litellm/.well-known
-      pathType: Prefix
-      backend:
-        service:
-          name: nonexistent-service
-          port:
-            number: 9999
     - path: /sso
       pathType: Prefix
       backend:
@@ -174,69 +160,6 @@ ingress:
           port:
             number: 9999
     - path: /v1/mcp/oauth
-      pathType: Prefix
-      backend:
-        service:
-          name: nonexistent-service
-          port:
-            number: 9999
-    - path: /login
-      pathType: Prefix
-      backend:
-        service:
-          name: nonexistent-service
-          port:
-            number: 9999
-    - path: /v2/login
-      pathType: Prefix
-      backend:
-        service:
-          name: nonexistent-service
-          port:
-            number: 9999
-    - path: /v3/login
-      pathType: Prefix
-      backend:
-        service:
-          name: nonexistent-service
-          port:
-            number: 9999
-    - path: /fallback/login
-      pathType: Prefix
-      backend:
-        service:
-          name: nonexistent-service
-          port:
-            number: 9999
-    - path: /.well-known/oauth-authorization-server
-      pathType: Prefix
-      backend:
-        service:
-          name: nonexistent-service
-          port:
-            number: 9999
-    - path: /.well-known/oauth-protected-resource
-      pathType: Prefix
-      backend:
-        service:
-          name: nonexistent-service
-          port:
-            number: 9999
-    - path: /.well-known/openid-configuration
-      pathType: Prefix
-      backend:
-        service:
-          name: nonexistent-service
-          port:
-            number: 9999
-    - path: /.well-known/jwks.json
-      pathType: Prefix
-      backend:
-        service:
-          name: nonexistent-service
-          port:
-            number: 9999
-    - path: /.well-known/litellm-cli-auth
       pathType: Prefix
       backend:
         service:
@@ -286,13 +209,6 @@ ingress:
           port:
             number: 9999
     - path: /introspect
-      pathType: Prefix
-      backend:
-        service:
-          name: nonexistent-service
-          port:
-            number: 9999
-    - path: /ui
       pathType: Prefix
       backend:
         service:
