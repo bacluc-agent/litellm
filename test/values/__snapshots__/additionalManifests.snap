@@ -407,6 +407,13 @@ spec:
             name: nonexistent-service
             port:
               number: 9999
+      - path: /v1/mcp/oauth
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
       - path: /login
         pathType: Prefix
         backend:
@@ -470,6 +477,13 @@ spec:
             name: nonexistent-service
             port:
               number: 9999
+      - path: /oauth
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
       - path: /authorize
         pathType: Prefix
         backend:
@@ -513,6 +527,13 @@ spec:
             port:
               number: 9999
       - path: /ui
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /onboarding
         pathType: Prefix
         backend:
           service:
@@ -613,6 +634,13 @@ spec:
             name: nonexistent-service
             port:
               number: 9999
+      - path: /v1/mcp/oauth
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
       - path: /login
         pathType: Prefix
         backend:
@@ -676,6 +704,13 @@ spec:
             name: nonexistent-service
             port:
               number: 9999
+      - path: /oauth
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
       - path: /authorize
         pathType: Prefix
         backend:
@@ -719,6 +754,13 @@ spec:
             port:
               number: 9999
       - path: /ui
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /onboarding
         pathType: Prefix
         backend:
           service:
