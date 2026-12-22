@@ -1,0 +1,49 @@
+{
+  "default": {
+    "mode": "ok",
+    "latency_ms": 0
+  },
+  "health": {
+    "mode": "ok"
+  },
+  "intermittent": {
+    "enabled": true,
+    "every_n": 3,
+    "percent": 20,
+    "seed": 42,
+    "warmup_ok": 2,
+    "fail": {
+      "mode": "error",
+      "status": 503,
+      "body": {"error": {"message": "fake upstream overloaded", "type": "service_unavailable", "code": 503}},
+      "latency_ms": 50
+    }
+  },
+  "rules": [
+    {
+      "match": {"model": "chat*", "stream": true},
+      "action": {"mode": "error", "status": 429, "latency_ms": 10}
+    },
+    {
+      "match": {"model": "flaky-*"},
+      "action": {"mode": "timeout", "latency_ms": 30000}
+    },
+    {
+      "match": {"path": "/v1/embeddings", "model": "bad-*"},
+      "action": {"mode": "malformed", "malformed_kind": "wrong_schema"}
+    },
+    {
+      "match": {"path": "/v1/chat/completions", "model": "broken-*"},
+      "action": {"mode": "malformed", "malformed_kind": "bad_sse"}
+    },
+    {
+      "match": {"model": "custom-*"},
+      "action": {
+        "mode": "ok",
+        "status": 200,
+        "latency_ms": 100,
+        "body": {"custom": true}
+      }
+    }
+  ]
+}
