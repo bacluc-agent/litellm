@@ -87,14 +87,104 @@ ingress:
     haproxy.router.openshift.io/timeout: "20m"
   paths:
     - path: /
-      pathType: ImplementationSpecific
+    # deny-list: blackhole all anonymous-access endpoints except /
     - path: /metrics
-      pathType: ImplementationSpecific
       backend:
         service:
           name: nonexistent-service
           port:
             number: 9999
+    - path: /routes
+      backend:
+        service:
+          name: nonexistent-service
+          port:
+            number: 9999
+    - path: /redoc
+      backend:
+        service:
+          name: nonexistent-service
+          port:
+            number: 9999
+    - path: /config/yaml
+      backend:
+        service:
+          name: nonexistent-service
+          port:
+            number: 9999
+    - path: /test
+      backend:
+        service:
+          name: nonexistent-service
+          port:
+            number: 9999
+    - path: /moyai
+      backend:
+        service:
+          name: nonexistent-service
+          port:
+            number: 9999
+    - path: /sso
+      backend:
+        service:
+          name: nonexistent-service
+          port:
+            number: 9999
+    - path: /v1/mcp/oauth
+      backend:
+        service:
+          name: nonexistent-service
+          port:
+            number: 9999
+    - path: /oauth
+      backend:
+        service:
+          name: nonexistent-service
+          port:
+            number: 9999
+    - path: /authorize
+      backend:
+        service:
+          name: nonexistent-service
+          port:
+            number: 9999
+    - path: /token
+      backend:
+        service:
+          name: nonexistent-service
+          port:
+            number: 9999
+    - path: /callback
+      backend:
+        service:
+          name: nonexistent-service
+          port:
+            number: 9999
+    - path: /register
+      backend:
+        service:
+          name: nonexistent-service
+          port:
+            number: 9999
+    - path: /revoke
+      backend:
+        service:
+          name: nonexistent-service
+          port:
+            number: 9999
+    - path: /introspect
+      backend:
+        service:
+          name: nonexistent-service
+          port:
+            number: 9999
+    - path: /onboarding
+      backend:
+        service:
+          name: nonexistent-service
+          port:
+            number: 9999
+  pathType: ImplementationSpecific
   secretName: litellm-ingress
 enableVSHNPostgreSQL: false
 generatePostgresSecret: true

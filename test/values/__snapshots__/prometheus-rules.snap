@@ -319,9 +319,114 @@ spec:
         pathType: ImplementationSpecific
         backend:
           service:
-            name: test-litellm
+            name: nonexistent-service
             port:
-              number: 4000
+              number: 9999
+      - path: /routes
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /redoc
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /config/yaml
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /test
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /moyai
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /sso
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /v1/mcp/oauth
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /oauth
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /authorize
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /token
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /callback
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /register
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /revoke
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /introspect
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /onboarding
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
   - host: "b"
     http:
       paths:
@@ -336,9 +441,114 @@ spec:
         pathType: ImplementationSpecific
         backend:
           service:
-            name: test-litellm
+            name: nonexistent-service
             port:
-              number: 4000
+              number: 9999
+      - path: /routes
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /redoc
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /config/yaml
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /test
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /moyai
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /sso
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /v1/mcp/oauth
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /oauth
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /authorize
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /token
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /callback
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /register
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /revoke
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /introspect
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /onboarding
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
 ---
 # Source: llm-proxy/templates/prometheusrules.yaml
 apiVersion: monitoring.coreos.com/v1

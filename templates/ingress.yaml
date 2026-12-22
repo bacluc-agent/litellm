@@ -43,12 +43,12 @@ spec:
         paths:
           {{- range $Values.ingress.paths }}
           - path: {{ .path }}
-            pathType: {{ .pathType }}
+            pathType: {{ .pathType | default $.Values.ingress.pathType }}
             backend:
               service:
-                name: {{ $fullName }}
+                name: {{ dig "backend" "service" "name" $fullName . }}
                 port:
-                  number: {{ $svcPort }}
+                  number: {{ dig "backend" "service" "port" "number" $svcPort . }}
           {{- end }}
     {{- end }}
 {{- end }}

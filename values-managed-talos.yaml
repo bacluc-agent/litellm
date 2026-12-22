@@ -20,16 +20,7 @@ ingress:
     acme.cert-manager.io/http01-edit-in-place: "true"
     ingress.cilium.io/request-timeout: "0"
   className: "cilium"
-  paths:
-    - path: /
-      pathType: Prefix
-    - path: /metrics
-      pathType: Prefix
-      backend:
-        service:
-          name: nonexistent-service
-          port:
-            number: 9999
+  pathType: Prefix
 prometheusRule:
   labels:
     monitoring.syn.tools/enabled: "true"
