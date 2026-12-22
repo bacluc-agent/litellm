@@ -1,0 +1,79 @@
+x-fake-llm: &fake-llm
+  image: litellm-fake-llm:local
+  build:
+    context: ./local/fake-llm
+  restart: unless-stopped
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)"]
+    interval: 5s
+    timeout: 3s
+    retries: 5
+
+services:
+  fake-llm-ok:
+    <<: *fake-llm
+    environment:
+      FAKE_LLM_MODE: ok
+
+  fake-llm-fail-401:
+    <<: *fake-llm
+    environment:
+      FAKE_LLM_MODE: error
+      FAKE_LLM_STATUS: "401"
+
+  fake-llm-fail-403:
+    <<: *fake-llm
+    environment:
+      FAKE_LLM_MODE: error
+      FAKE_LLM_STATUS: "403"
+
+  fake-llm-fail-404:
+    <<: *fake-llm
+    environment:
+      FAKE_LLM_MODE: error
+      FAKE_LLM_STATUS: "404"
+
+  fake-llm-fail-429:
+    <<: *fake-llm
+    environment:
+      FAKE_LLM_MODE: error
+      FAKE_LLM_STATUS: "429"
+
+  fake-llm-fail-500:
+    <<: *fake-llm
+    environment:
+      FAKE_LLM_MODE: error
+      FAKE_LLM_STATUS: "500"
+
+  fake-llm-fail-502:
+    <<: *fake-llm
+    environment:
+      FAKE_LLM_MODE: error
+      FAKE_LLM_STATUS: "502"
+
+  fake-llm-fail-503:
+    <<: *fake-llm
+    environment:
+      FAKE_LLM_MODE: error
+      FAKE_LLM_STATUS: "503"
+
+  fake-llm-timeout:
+    <<: *fake-llm
+    environment:
+      FAKE_LLM_MODE: timeout
+      FAKE_LLM_LATENCY_MS: "120000"
+
+  fake-llm-malformed:
+    <<: *fake-llm
+    environment:
+      FAKE_LLM_MODE: malformed
+      FAKE_LLM_MALFORMED_KIND: invalid_json
+
+  fake-llm-intermittent:
+    <<: *fake-llm
+    environment:
+      FAKE_LLM_EVERY_N: "2"
+      FAKE_LLM_FAIL_PERCENT: "0"
+      FAKE_LLM_SEED: "42"
+      FAKE_LLM_FAIL_MODE: error
+      FAKE_LLM_FAIL_STATUS: "500"
