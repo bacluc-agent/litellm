@@ -296,6 +296,55 @@ litellm:
           model: openai/inference-z-image-turbo-preview
           api_base: os.environ/PHOENIQS_API_BASE
           api_key: os.environ/PHOENIQS_API_KEY
+
+
+      - model_name: "internal/fast"
+        litellm_params:
+          model: openai/Qwen/Qwen4-35B-A3B
+          api_base: os.environ/HETZNER_API_BASE
+          api_key: os.environ/HETZNER_API_KEY
+      - model_name: "internal/coding"
+        litellm_params:
+          model: openai/zai-org/GLM-5.3-Flash
+          api_base: os.environ/HETZNER_API_BASE
+          api_key: os.environ/HETZNER_API_KEY
+      - model_name: "internal/coding+thinking"
+        litellm_params:
+          model: openai/zai-org/GLM-5.3
+          api_base: os.environ/HETZNER_API_BASE
+          api_key: os.environ/HETZNER_API_KEY
+      - model_name: "internal/embedding"
+        litellm_params:
+          model: openai/BAAI/bge-m3
+          api_base: os.environ/HETZNER_API_BASE
+          api_key: os.environ/HETZNER_API_KEY
+
+      - model_name: "internal/bienenelfe-1"
+        litellm_params:
+          model: openai/Aleph-Alpha/Bienenelfe-1
+          api_base: os.environ/HETZNER_API_BASE
+          api_key: os.environ/HETZNER_API_KEY
+      - model_name: "internal/bge-m3"
+        litellm_params:
+          model: openai/BAAI/bge-m3
+          api_base: os.environ/HETZNER_API_BASE
+          api_key: os.environ/HETZNER_API_KEY
+      - model_name: "internal/qwen4-35b-a3b"
+        litellm_params:
+          model: openai/Qwen/Qwen4-35B-A3B
+          api_base: os.environ/HETZNER_API_BASE
+          api_key: os.environ/HETZNER_API_KEY
+      - model_name: "internal/glm-5.3"
+        litellm_params:
+          model: openai/zai-org/GLM-5.3
+          api_base: os.environ/HETZNER_API_BASE
+          api_key: os.environ/HETZNER_API_KEY
+      - model_name: "internal/glm-5.3-flash"
+        litellm_params:
+          model: openai/zai-org/GLM-5.3-Flash
+          api_base: os.environ/HETZNER_API_BASE
+          api_key: os.environ/HETZNER_API_KEY
+
 wrapperProxyConfigMap:
   create: true
   opencodeModels:

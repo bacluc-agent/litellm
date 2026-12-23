@@ -85,6 +85,7 @@ metadata:
   name: runtime-env
 data:
   OPENCODE_API_BASE: "https://opencode.ai/zen/go/v1"
+  HETZNER_API_BASE: "https://inference.hetzner.com/v1"
   PHOENIQS_API_BASE: "https://maas.phoeniqs.com"
 ---
 # Source: llm-proxy/templates/config-restart.yaml
