@@ -98,6 +98,8 @@ data:
           drop_params: true
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          cooldown_time: 3600
 {{- end }}
 {{- end }}
       - model_name: "opencode-fallback/*"
@@ -107,6 +109,8 @@ data:
           drop_params: true
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          cooldown_time: 3600
 
     router_settings:
 {{- with $config.router_settings }}
@@ -122,18 +126,17 @@ data:
 {{- end }}
         - "chat":
             - "opencode/deepseek-v4.1-flash"
-            - "opencode/deepseek-glm-5.3-flash"
-            - "opencode/kimi-k2.7-code"
+            - "opencode/glm-5.3-flash"
             - "opencode/qwen-3.8-flash"
-            - "opencode/claude-haiku-5-5"
             - "openrouter-fallback/deepseek/deepseek-v4.1-flash"
+            - "openrouter-fallback/qwen/qwen3.8-flash"
             - "opencode-fallback/deepseek-v4.1-flash"
         - "chat+thinking":
             - "opencode/deepseek-v4-pro"
-            - "opencode/deepseek-glm-5.3"
+            - "opencode/glm-5.3"
             - "opencode/qwen-3.8"
-            - "opencode-fallback/deepseek-v4-pro"
             - "openrouter-fallback/deepseek/deepseek-v4-pro-0813"
+            - "openrouter-fallback/z-ai/glm-5.3"
         - "web-research":
             - "opencode/kimi-k2.7-code"
             - "opencode/minimax-m3.1-flash"
@@ -144,18 +147,17 @@ data:
             - "openrouter/deepseek/deepseek-v3.2"
         - "coding":
             - "opencode/deepseek-v4.1-flash"
-            - "opencode/deepseek-glm-5.3-flash"
-            - "opencode/kimi-k2.7-code"
+            - "opencode/glm-5.3-flash"
             - "opencode/qwen-3.8-flash"
-            - "opencode/claude-haiku-5-5"
             - "openrouter-fallback/deepseek/deepseek-v4.1-flash"
+            - "openrouter-fallback/qwen/qwen3.8-flash"
             - "opencode-fallback/deepseek-v4.1-flash"
         - "coding+thinking":
             - "opencode/deepseek-v4-pro"
-            - "opencode/deepseek-glm-5.3"
+            - "opencode/glm-5.3"
             - "opencode/qwen-3.8"
             - "openrouter-fallback/deepseek/deepseek-v4-pro-0813"
-            - "opencode-fallback/deepseek-v4-pro"
+            - "openrouter-fallback/z-ai/glm-5.3"
         - "complex-coding":
             - "opencode/kimi-k3"
             - "opencode/kimi-k3.1-pro"

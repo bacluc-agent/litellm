@@ -18,6 +18,7 @@ litellm:
 ingress:
   annotations:
     acme.cert-manager.io/http01-edit-in-place: "true"
+    ingress.cilium.io/request-timeout: "0"
   className: "cilium"
   paths:
     - path: /

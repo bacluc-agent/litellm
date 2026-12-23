@@ -5,6 +5,7 @@
     "helpers:pinGitHubActionDigestsToSemver",
   ],
   "minimumReleaseAge": "14 days",
+  "pruneStaleBranches": false,
   "customManagers": [
     {
       "customType": "regex",
