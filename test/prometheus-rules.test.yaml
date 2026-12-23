@@ -6,9 +6,9 @@ evaluation_interval: 1m
 tests:
   - interval: 1m
     input_series:
-      - series: 'litellm_api_key_rate_limit_used_metric{hashed_api_key="hash-below", api_key_alias="bob", rate_limit_type="tpm"}'
+      - series: 'litellm_api_key_rate_limit_used_metric{hashed_api_key="hash-below", api_key_alias="bob", rate_limit_type="tokens"}'
         values: '70x15'
-      - series: 'litellm_api_key_rate_limit_allowed_metric{hashed_api_key="hash-below", api_key_alias="bob", rate_limit_type="tpm"}'
+      - series: 'litellm_api_key_rate_limit_allowed_metric{hashed_api_key="hash-below", api_key_alias="bob", rate_limit_type="tokens"}'
         values: '100x15'
     alert_rule_test:
       - eval_time: 15m
@@ -17,9 +17,9 @@ tests:
 
   - interval: 1m
     input_series:
-      - series: 'litellm_api_key_rate_limit_used_metric{hashed_api_key="hash-abc", api_key_alias="alice", rate_limit_type="tpm"}'
+      - series: 'litellm_api_key_rate_limit_used_metric{hashed_api_key="hash-abc", api_key_alias="alice", rate_limit_type="tokens"}'
         values: '80x15'
-      - series: 'litellm_api_key_rate_limit_allowed_metric{hashed_api_key="hash-abc", api_key_alias="alice", rate_limit_type="tpm"}'
+      - series: 'litellm_api_key_rate_limit_allowed_metric{hashed_api_key="hash-abc", api_key_alias="alice", rate_limit_type="tokens"}'
         values: '100x15'
     alert_rule_test:
       - eval_time: 10m
@@ -28,19 +28,19 @@ tests:
           - exp_labels:
               hashed_api_key: hash-abc
               api_key_alias: alice
-              rate_limit_type: tpm
+              rate_limit_type: tokens
               severity: warning
               platform_alerts: "true"
               team: ai-services
             exp_annotations:
-              summary: "LiteLLM API key alice is nearing its tpm rate limit"
-              description: "The key has used 80% of its tpm allowance in the current rate-limit window and may start receiving HTTP 429 responses."
+              summary: "LiteLLM API key alice is nearing its tokens rate limit"
+              description: "The key has used 80% of its tokens allowance in the current rate-limit window and may start receiving HTTP 429 responses."
 
   - interval: 1m
     input_series:
-      - series: 'litellm_api_key_rate_limit_used_metric{hashed_api_key="hash-drop", api_key_alias="carol", rate_limit_type="rpm"}'
+      - series: 'litellm_api_key_rate_limit_used_metric{hashed_api_key="hash-drop", api_key_alias="carol", rate_limit_type="requests"}'
         values: '85x5 15x14'
-      - series: 'litellm_api_key_rate_limit_allowed_metric{hashed_api_key="hash-drop", api_key_alias="carol", rate_limit_type="rpm"}'
+      - series: 'litellm_api_key_rate_limit_allowed_metric{hashed_api_key="hash-drop", api_key_alias="carol", rate_limit_type="requests"}'
         values: '100x19'
     alert_rule_test:
       - eval_time: 5m
@@ -49,13 +49,13 @@ tests:
           - exp_labels:
               hashed_api_key: hash-drop
               api_key_alias: carol
-              rate_limit_type: rpm
+              rate_limit_type: requests
               severity: warning
               platform_alerts: "true"
               team: ai-services
             exp_annotations:
-              summary: "LiteLLM API key carol is nearing its rpm rate limit"
-              description: "The key has used 85% of its rpm allowance in the current rate-limit window and may start receiving HTTP 429 responses."
+              summary: "LiteLLM API key carol is nearing its requests rate limit"
+              description: "The key has used 85% of its requests allowance in the current rate-limit window and may start receiving HTTP 429 responses."
       - eval_time: 10m
         alertname: LiteLLMAPIKeyRateLimitNearExhaustion
         exp_alerts: []
@@ -124,5 +124,64 @@ tests:
         values: '0+1x10'
     alert_rule_test:
       - eval_time: 6m
+        alertname: LiteLLMUpstreamPaymentRequired
+        exp_alerts: []
+
+  - interval: 1m
+    input_series:
+      - series: 'litellm_api_key_rate_limit_used_metric{hashed_api_key="hash-zero", api_key_alias="dave", rate_limit_type="requests"}'
+        values: '0x5'
+      - series: 'litellm_api_key_rate_limit_allowed_metric{hashed_api_key="hash-zero", api_key_alias="dave", rate_limit_type="requests"}'
+        values: '0x5'
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: LiteLLMAPIKeyRateLimitNearExhaustion
+        exp_alerts: []
+
+  - interval: 1m
+    input_series:
+      - series: 'litellm_api_key_rate_limit_used_metric{hashed_api_key="hash-multi", api_key_alias="erin", rate_limit_type="requests", pod="litellm-a"}'
+        values: '90x5'
+      - series: 'litellm_api_key_rate_limit_allowed_metric{hashed_api_key="hash-multi", api_key_alias="erin", rate_limit_type="requests", pod="litellm-a"}'
+        values: '100x5'
+      - series: 'litellm_api_key_rate_limit_used_metric{hashed_api_key="hash-multi", api_key_alias="erin", rate_limit_type="requests", pod="litellm-b"}'
+        values: '90x5'
+      - series: 'litellm_api_key_rate_limit_allowed_metric{hashed_api_key="hash-multi", api_key_alias="erin", rate_limit_type="requests", pod="litellm-b"}'
+        values: '100x5'
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: LiteLLMAPIKeyRateLimitNearExhaustion
+        exp_alerts:
+          - exp_labels:
+              hashed_api_key: hash-multi
+              api_key_alias: erin
+              rate_limit_type: requests
+              severity: warning
+              platform_alerts: "true"
+              team: ai-services
+            exp_annotations:
+              summary: "LiteLLM API key erin is nearing its requests rate limit"
+              description: "The key has used 90% of its requests allowance in the current rate-limit window and may start receiving HTTP 429 responses."
+
+  - interval: 1m
+    input_series:
+      - series: 'litellm_deployment_failure_responses_total{api_provider="openrouter", api_base="https://openrouter.ai/api/v1", exception_class="OpenrouterException", exception_status="402", litellm_model_name="openrouter/model"}'
+        values: '0+1x4'
+    alert_rule_test:
+      - eval_time: 6m
+        alertname: LiteLLMUpstreamPaymentRequired
+        exp_alerts:
+          - exp_labels:
+              api_provider: openrouter
+              api_base: "https://openrouter.ai/api/v1"
+              exception_class: OpenrouterException
+              exception_status: "402"
+              severity: warning
+              platform_alerts: "true"
+              team: ai-services
+            exp_annotations:
+              summary: "LiteLLM upstream openrouter returned HTTP 402"
+              description: "4.5 upstream attempts to https://openrouter.ai/api/v1 returned HTTP 402 in the last 30m (OpenrouterException). Check provider balance and credit limits; HTTP 402 alone does not prove that the account balance is zero."
+      - eval_time: 40m
         alertname: LiteLLMUpstreamPaymentRequired
         exp_alerts: []
