@@ -303,11 +303,17 @@ litellm:
           model: openai/Qwen/Qwen4-35B-A3B
           api_base: os.environ/HETZNER_API_BASE
           api_key: os.environ/HETZNER_API_KEY
+        model_info:
+          access_groups:
+            - "internal"
       - model_name: "internal/coding"
         litellm_params:
           model: openai/zai-org/GLM-5.3-Flash
           api_base: os.environ/HETZNER_API_BASE
           api_key: os.environ/HETZNER_API_KEY
+        model_info:
+          access_groups:
+            - "internal"
       - model_name: "internal/coding+thinking"
         litellm_params:
           model: openai/zai-org/GLM-5.3
