@@ -105,7 +105,7 @@ data:
         model_info:
           access_groups:
           - swissonly
-        model_name: swiss/fast
+        model_name: swissonly/fast
       - litellm_params:
           api_base: os.environ/PHOENIQS_API_BASE
           api_key: os.environ/PHOENIQS_API_KEY
@@ -113,7 +113,7 @@ data:
         model_info:
           access_groups:
           - swissonly
-        model_name: swiss/coding
+        model_name: swissonly/coding
       - litellm_params:
           api_base: os.environ/PHOENIQS_API_BASE
           api_key: os.environ/PHOENIQS_API_KEY
@@ -121,7 +121,7 @@ data:
         model_info:
           access_groups:
           - swissonly
-        model_name: swiss-phoeniqs/inference-apertus-v15-70b-GRC
+        model_name: swissonly/inference-apertus-v15-70b-GRC
       - litellm_params:
           api_base: os.environ/PHOENIQS_API_BASE
           api_key: os.environ/PHOENIQS_API_KEY
@@ -129,7 +129,7 @@ data:
         model_info:
           access_groups:
           - swissonly
-        model_name: swiss-phoeniqs/inference-apertus-v15-70b
+        model_name: swissonly/inference-apertus-v15-70b
       - litellm_params:
           api_base: os.environ/PHOENIQS_API_BASE
           api_key: os.environ/PHOENIQS_API_KEY
@@ -137,7 +137,7 @@ data:
         model_info:
           access_groups:
           - swissonly
-        model_name: swiss-phoeniqs/inference-glm5-flash
+        model_name: swissonly/inference-glm5-flash
       - litellm_params:
           api_base: os.environ/HETZNER_API_BASE
           api_key: os.environ/HETZNER_API_KEY
@@ -281,6 +281,12 @@ data:
 
     router_settings:
       max_fallbacks: 10
+      model_group_alias:
+        swiss-phoeniqs/inference-apertus-v15-70b: swissonly/inference-apertus-v15-70b
+        swiss-phoeniqs/inference-apertus-v15-70b-GRC: swissonly/inference-apertus-v15-70b-GRC
+        swiss-phoeniqs/inference-glm5-flash: swissonly/inference-glm5-flash
+        swiss/coding: swissonly/coding
+        swiss/fast: swissonly/fast
       fallbacks:
         - "opencode/glm-5.3-flash":
             - "openrouter-fallback/z-ai/glm-5.3-flash"

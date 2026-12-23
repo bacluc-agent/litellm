@@ -17,6 +17,12 @@ litellm:
       check_provider_endpoint: false
     router_settings:
       max_fallbacks: 10
+      model_group_alias:
+        "swiss-phoeniqs/inference-apertus-v15-70b": "swissonly/inference-apertus-v15-70b"
+        "swiss-phoeniqs/inference-apertus-v15-70b-GRC": "swissonly/inference-apertus-v15-70b-GRC"
+        "swiss-phoeniqs/inference-glm5-flash": "swissonly/inference-glm5-flash"
+        "swiss/coding": "swissonly/coding"
+        "swiss/fast": "swissonly/fast"
     model_list:
       - model_name: "openrouter/*"
         litellm_params:
@@ -34,7 +40,7 @@ litellm:
             - "public"
           discoverable: false
 
-      - model_name: "swiss/fast"
+      - model_name: "swissonly/fast"
         litellm_params:
           model: openai/inference-deepseek-v32
           api_base: os.environ/PHOENIQS_API_BASE
@@ -42,7 +48,7 @@ litellm:
         model_info:
           access_groups:
             - "swissonly"
-      - model_name: "swiss/coding"
+      - model_name: "swissonly/coding"
         litellm_params:
           model: openai/inference-glm5-flash
           api_base: os.environ/PHOENIQS_API_BASE
@@ -51,7 +57,7 @@ litellm:
           access_groups:
             - "swissonly"
 
-      - model_name: "swiss-phoeniqs/inference-apertus-v15-70b-GRC"
+      - model_name: "swissonly/inference-apertus-v15-70b-GRC"
         litellm_params:
           model: openai/inference-apertus-v15-70b-GRC
           api_base: os.environ/PHOENIQS_API_BASE
@@ -59,7 +65,7 @@ litellm:
         model_info:
           access_groups:
             - "swissonly"
-      - model_name: "swiss-phoeniqs/inference-apertus-v15-70b"
+      - model_name: "swissonly/inference-apertus-v15-70b"
         litellm_params:
           model: openai/inference-apertus-v15-70b
           api_base: os.environ/PHOENIQS_API_BASE
@@ -67,7 +73,7 @@ litellm:
         model_info:
           access_groups:
             - "swissonly"
-      - model_name: "swiss-phoeniqs/inference-glm5-flash"
+      - model_name: "swissonly/inference-glm5-flash"
         litellm_params:
           model: openai/inference-glm5-flash
           api_base: os.environ/PHOENIQS_API_BASE
