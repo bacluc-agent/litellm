@@ -68,15 +68,35 @@ litellm:
         "swiss/complex-coding": "swissonly/complex-coding"
         "swiss/embedding": "swissonly/embedding"
         "swiss/fast": "swissonly/fast"
+        # backwards compatibility for the previous un-prefixed public names
+        "chat": "public/chat"
+        "chat+thinking": "public/chat+thinking"
+        "web-research": "public/web-research"
+        "fast": "public/fast"
+        "coding": "public/coding"
+        "coding+thinking": "public/coding+thinking"
+        "complex-coding": "public/complex-coding"
+        "embedding": "public/embedding"
+        "opencode/deepseek-v4-pro": "public/opencode/deepseek-v4-pro"
+        "opencode/deepseek-v4.1-flash": "public/opencode/deepseek-v4.1-flash"
+        "opencode/glm-5.3": "public/opencode/glm-5.3"
+        "opencode/glm-5.3-flash": "public/opencode/glm-5.3-flash"
+        "opencode/glm-5.2": "public/opencode/glm-5.2"
+        "opencode/kimi-k3.1-pro": "public/opencode/kimi-k3.1-pro"
+        "opencode/kimi-k3": "public/opencode/kimi-k3"
+        "opencode/kimi-k2.7-code": "public/opencode/kimi-k2.7-code"
+        "opencode/qwen3.8-max": "public/opencode/qwen3.8-max"
+        "opencode/qwen3.8-flash": "public/opencode/qwen3.8-flash"
+        "opencode/qwen3.7-plus": "public/opencode/qwen3.7-plus"
     model_list:
-      - model_name: "openrouter/*"
+      - model_name: "public/openrouter/*"
         litellm_params:
           model: openrouter/*
           api_key: os.environ/OPENROUTER_API_KEY
         model_info:
           access_groups:
             - "public"
-      - model_name: "openrouter-fallback/*"
+      - model_name: "public/openrouter-fallback/*"
         litellm_params:
           model: openrouter/*
           api_key: os.environ/OPENROUTER_API_KEY
@@ -599,69 +619,69 @@ wrapperProxyConfigMap:
   opencodeModels:
     - opencode_model: glm-5.3-flash
       fallback_models:
-      - openrouter-fallback/z-ai/glm-5.3-flash
+      - public/openrouter-fallback/z-ai/glm-5.3-flash
     - opencode_model: glm-5.3
       fallback_models:
-      - openrouter-fallback/z-ai/glm-5.3
+      - public/openrouter-fallback/z-ai/glm-5.3
     - opencode_model: glm-5.2
       fallback_models:
-      - openrouter-fallback/z-ai/glm-5.2
+      - public/openrouter-fallback/z-ai/glm-5.2
     - opencode_model: gpt-5.6-luna
       fallback_models:
-        - openrouter-fallback/openai/gpt-5.6-luna
+        - public/openrouter-fallback/openai/gpt-5.6-luna
     - opencode_model: gpt-6-luna
       fallback_models:
-        - openrouter-fallback/openai/gpt-6-luna
+        - public/openrouter-fallback/openai/gpt-6-luna
     - opencode_model: claude-haiku-5-5
       fallback_models:
-      - openrouter-fallback/anthropic/claude-haiku-5.5
+      - public/openrouter-fallback/anthropic/claude-haiku-5.5
     - opencode_model: gemini-4-argon
       fallback_models:
-        - openrouter-fallback/google/gemini-4-argon
+        - public/openrouter-fallback/google/gemini-4-argon
     - opencode_model: kimi-k3.1-pro
       fallback_models:
-      - openrouter-fallback/moonshotai/kimi-k3.1-pro
+      - public/openrouter-fallback/moonshotai/kimi-k3.1-pro
     - opencode_model: kimi-k3
       fallback_models:
-      - openrouter-fallback/moonshotai/kimi-k3
+      - public/openrouter-fallback/moonshotai/kimi-k3
     - opencode_model: kimi-k2.7-code
       fallback_models:
-      - openrouter-fallback/moonshotai/kimi-k2.7-code
+      - public/openrouter-fallback/moonshotai/kimi-k2.7-code
     - opencode_model: longcat-2.0
       fallback_models:
-      - openrouter-fallback/meituan/longcat-2.0
+      - public/openrouter-fallback/meituan/longcat-2.0
     - opencode_model: step-5-preview
       fallback_models:
-      - openrouter-fallback/stepfun/step-5-preview
+      - public/openrouter-fallback/stepfun/step-5-preview
     - opencode_model: beam-free
       fallback_models:
-      - openrouter-fallback/reflection/beam-1.0-501b-a23b
+      - public/openrouter-fallback/reflection/beam-1.0-501b-a23b
     - opencode_model: mimo-v2.6-flash-free
       fallback_models:
-      - openrouter-fallback/xiaomi/mimo-v2.6-flash
+      - public/openrouter-fallback/xiaomi/mimo-v2.6-flash
     - opencode_model: minimax-m3.1-flash
       fallback_models:
-      - openrouter-fallback/minimax/minimax-m3.1-flash
+      - public/openrouter-fallback/minimax/minimax-m3.1-flash
     - opencode_model: minimax-m3
       fallback_models:
-      - openrouter-fallback/minimax/minimax-m3
+      - public/openrouter-fallback/minimax/minimax-m3
     - opencode_model: qwen3.8-max
       fallback_models:
-      - openrouter-fallback/qwen/qwen3.8-max-0902
-      - openrouter-fallback/qwen/qwen3.8-max-prime
+      - public/openrouter-fallback/qwen/qwen3.8-max-0902
+      - public/openrouter-fallback/qwen/qwen3.8-max-prime
     - opencode_model: qwen3.8-flash
       fallback_models:
-      - openrouter-fallback/qwen/qwen3.8-flash
+      - public/openrouter-fallback/qwen/qwen3.8-flash
     - opencode_model: qwen3.7-plus
       fallback_models:
-      - openrouter-fallback/qwen/qwen3.7-plus
+      - public/openrouter-fallback/qwen/qwen3.7-plus
     - opencode_model: deepseek-v4.1-flash
       fallback_models:
-      - openrouter-fallback/deepseek/deepseek-v4.1-flash
+      - public/openrouter-fallback/deepseek/deepseek-v4.1-flash
     - opencode_model: deepseek-v4-pro
       fallback_models:
-      - openrouter-fallback/deepseek/deepseek-v4-pro-0813
-      - openrouter-fallback/deepseek/deepseek-v4-pro-0423
+      - public/openrouter-fallback/deepseek/deepseek-v4-pro-0813
+      - public/openrouter-fallback/deepseek/deepseek-v4-pro-0423
     - opencode_model: hy4-preview
       fallback_models: []
     - opencode_model: hy3
