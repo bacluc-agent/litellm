@@ -86,39 +86,98 @@ data:
       - litellm_params:
           api_key: os.environ/OPENROUTER_API_KEY
           model: openrouter/*
+        model_info:
+          access_groups:
+          - public
         model_name: openrouter/*
       - litellm_params:
           api_key: os.environ/OPENROUTER_API_KEY
           model: openrouter/*
         model_info:
+          access_groups:
+          - public
           discoverable: false
         model_name: openrouter-fallback/*
       - litellm_params:
           api_base: os.environ/PHOENIQS_API_BASE
           api_key: os.environ/PHOENIQS_API_KEY
           model: openai/inference-deepseek-v32
-        model_name: swiss/fast
+        model_info:
+          access_groups:
+          - swissonly
+        model_name: swissonly/fast
       - litellm_params:
           api_base: os.environ/PHOENIQS_API_BASE
           api_key: os.environ/PHOENIQS_API_KEY
           model: openai/inference-glm5-flash
-        model_name: swiss/coding
-      - model_name: swiss/coding+thinking
+        model_info:
+          access_groups:
+          - swissonly
+        model_name: swissonly/coding
       - litellm_params:
           api_base: os.environ/PHOENIQS_API_BASE
           api_key: os.environ/PHOENIQS_API_KEY
           model: openai/inference-apertus-v15-70b-GRC
-        model_name: swiss-phoeniqs/inference-apertus-v15-70b-GRC
+        model_info:
+          access_groups:
+          - swissonly
+        model_name: swissonly/inference-apertus-v15-70b-GRC
       - litellm_params:
           api_base: os.environ/PHOENIQS_API_BASE
           api_key: os.environ/PHOENIQS_API_KEY
           model: openai/inference-apertus-v15-70b
-        model_name: swiss-phoeniqs/inference-apertus-v15-70b
+        model_info:
+          access_groups:
+          - swissonly
+        model_name: swissonly/inference-apertus-v15-70b
       - litellm_params:
           api_base: os.environ/PHOENIQS_API_BASE
           api_key: os.environ/PHOENIQS_API_KEY
           model: openai/inference-glm5-flash
-        model_name: swiss-phoeniqs/inference-glm5-flash
+        model_info:
+          access_groups:
+          - swissonly
+        model_name: swissonly/inference-glm5-flash
+      - litellm_params:
+          api_base: os.environ/HETZNER_API_BASE
+          api_key: os.environ/HETZNER_API_KEY
+          model: openai/Qwen/Qwen4-35B-A3B
+        model_info:
+          access_groups:
+          - internal
+        model_name: internal/fast
+      - litellm_params:
+          api_base: os.environ/HETZNER_API_BASE
+          api_key: os.environ/HETZNER_API_KEY
+          model: openai/zai-org/GLM-5.3-Flash
+        model_info:
+          access_groups:
+          - internal
+        model_name: internal/coding
+      - litellm_params:
+          api_base: os.environ/HETZNER_API_BASE
+          api_key: os.environ/HETZNER_API_KEY
+          model: openai/Qwen/Qwen4-35B-A3B
+        model_info:
+          access_groups:
+          - internal
+        model_name: internal/qwen4-35b-a3b
+      - litellm_params:
+          api_base: os.environ/HETZNER_API_BASE
+          api_key: os.environ/HETZNER_API_KEY
+          model: openai/zai-org/GLM-5.3-Flash
+        model_info:
+          access_groups:
+          - internal
+        model_name: internal/glm-5.3-flash
+      - litellm_params:
+          api_base: os.environ/HETZNER_API_BASE
+          api_key: os.environ/HETZNER_API_KEY
+          model: openai/Aleph-Alpha/Bienenelfe-1
+        model_info:
+          access_groups:
+          - internal
+        model_name: internal/aleph-alpha/bienenelfe-1
       # litellm's opencode_go param list omits params the backend may accept; drop instead of 400 (litellm >=1.112 forwards reasoning_effort itself)
       - model_name: "chat"
         litellm_params:
@@ -127,6 +186,9 @@ data:
           drop_params: true
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          access_groups:
+            - "public"
       - model_name: "chat+thinking"
         litellm_params:
           model: "opencode_go/deepseek-v4-pro"
@@ -134,6 +196,9 @@ data:
           drop_params: true
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          access_groups:
+            - "public"
       - model_name: "web-research"
         litellm_params:
           model: "opencode_go/deepseek-v4.1-flash"
@@ -141,10 +206,16 @@ data:
           drop_params: true
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          access_groups:
+            - "public"
       - model_name: "fast"
         litellm_params:
           model: "openrouter/deepseek/deepseek-chat-v3.1"
           api_key: "os.environ/OPENROUTER_API_KEY"
+        model_info:
+          access_groups:
+            - "public"
       - model_name: "coding"
         litellm_params:
           model: "opencode_go/deepseek-v4.1-flash"
@@ -152,6 +223,9 @@ data:
           drop_params: true
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          access_groups:
+            - "public"
       - model_name: "coding+thinking"
         litellm_params:
           model: "opencode_go/glm-5.3"
@@ -159,6 +233,9 @@ data:
           drop_params: true
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          access_groups:
+            - "public"
       - model_name: "complex-coding"
         litellm_params:
           model: "opencode_go/kimi-k3.1-pro"
@@ -166,10 +243,16 @@ data:
           drop_params: true
           extra_headers:
             x-opencode-session: litellm
+        model_info:
+          access_groups:
+            - "public"
       - model_name: "embedding"
         litellm_params:
           model: "openrouter/openai/text-embedding-3-small"
           api_key: "os.environ/OPENROUTER_API_KEY"
+        model_info:
+          access_groups:
+            - "public"
       # for api key rotation without downtime
       - model_name: "opencode/*"
         litellm_params:
@@ -180,6 +263,8 @@ data:
             x-opencode-session: litellm
         model_info:
           cooldown_time: 3600
+          access_groups:
+            - "public"
       # for api key rotation without downtime
       - model_name: "opencode/*"
         litellm_params:
@@ -190,6 +275,8 @@ data:
             x-opencode-session: litellm
         model_info:
           cooldown_time: 3600
+          access_groups:
+            - "public"
       # for api key rotation without downtime
       - model_name: "opencode/*"
         litellm_params:
@@ -200,6 +287,8 @@ data:
             x-opencode-session: litellm
         model_info:
           cooldown_time: 3600
+          access_groups:
+            - "public"
       # for api key rotation without downtime
       - model_name: "opencode/*"
         litellm_params:
@@ -210,6 +299,8 @@ data:
             x-opencode-session: litellm
         model_info:
           cooldown_time: 3600
+          access_groups:
+            - "public"
       - model_name: "opencode-fallback/*"
         litellm_params:
           model: "opencode_go/*"
@@ -219,9 +310,17 @@ data:
             x-opencode-session: litellm
         model_info:
           cooldown_time: 3600
+          access_groups:
+            - "public"
 
     router_settings:
       max_fallbacks: 10
+      model_group_alias:
+        swiss-phoeniqs/inference-apertus-v15-70b: swissonly/inference-apertus-v15-70b
+        swiss-phoeniqs/inference-apertus-v15-70b-GRC: swissonly/inference-apertus-v15-70b-GRC
+        swiss-phoeniqs/inference-glm5-flash: swissonly/inference-glm5-flash
+        swiss/coding: swissonly/coding
+        swiss/fast: swissonly/fast
       fallbacks:
         - "opencode/glm-5.3-flash":
             - "openrouter-fallback/z-ai/glm-5.3-flash"
@@ -342,6 +441,7 @@ metadata:
   name: runtime-env
 data:
   OPENCODE_API_BASE: "https://opencode.ai/zen/go/v1"
+  HETZNER_API_BASE: "https://inference.hetzner.com/v1"
   PHOENIQS_API_BASE: "https://maas.phoeniqs.com"
 ---
 # Source: llm-proxy/templates/config-restart.yaml
@@ -546,11 +646,13 @@ metadata:
   name: test-litellm
   labels:
   annotations:
+    acme.cert-manager.io/http01-edit-in-place: "true"
     cert-manager.io/cluster-issuer: letsencrypt-production
     haproxy.router.openshift.io/timeout: 20m
-    kubernetes.io/ingress.class: openshift-default
+    ingress.cilium.io/request-timeout: "0"
+    kubernetes.io/ingress.class: cilium
 spec:
-  ingressClassName: openshift-default
+  ingressClassName: cilium
   tls:
   - hosts:
     - "a"
@@ -561,36 +663,246 @@ spec:
     http:
       paths:
       - path: /
-        pathType: ImplementationSpecific
+        pathType: Prefix
         backend:
           service:
             name: test-litellm
             port:
               number: 4000
       - path: /metrics
-        pathType: ImplementationSpecific
+        pathType: Prefix
         backend:
           service:
-            name: test-litellm
+            name: nonexistent-service
             port:
-              number: 4000
+              number: 9999
+      - path: /routes
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /redoc
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /config/yaml
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /test
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /moyai
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /sso
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /v1/mcp/oauth
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /oauth
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /authorize
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /token
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /callback
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /register
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /revoke
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /introspect
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /onboarding
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
   - host: "b"
     http:
       paths:
       - path: /
-        pathType: ImplementationSpecific
+        pathType: Prefix
         backend:
           service:
             name: test-litellm
             port:
               number: 4000
       - path: /metrics
-        pathType: ImplementationSpecific
+        pathType: Prefix
         backend:
           service:
-            name: test-litellm
+            name: nonexistent-service
             port:
-              number: 4000
+              number: 9999
+      - path: /routes
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /redoc
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /config/yaml
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /test
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /moyai
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /sso
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /v1/mcp/oauth
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /oauth
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /authorize
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /token
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /callback
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /register
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /revoke
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /introspect
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
+      - path: /onboarding
+        pathType: Prefix
+        backend:
+          service:
+            name: nonexistent-service
+            port:
+              number: 9999
 ---
 # Source: llm-proxy/charts/litellm/templates/servicemonitor.yaml
 apiVersion: monitoring.coreos.com/v1
