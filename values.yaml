@@ -178,12 +178,6 @@ ingress:
           name: nonexistent-service
           port:
             number: 9999
-    - path: /onboarding
-      backend:
-        service:
-          name: nonexistent-service
-          port:
-            number: 9999
   pathType: ImplementationSpecific
   secretName: litellm-ingress
 enableVSHNPostgreSQL: false

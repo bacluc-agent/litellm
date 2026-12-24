@@ -762,13 +762,6 @@ spec:
             name: nonexistent-service
             port:
               number: 9999
-      - path: /onboarding
-        pathType: Prefix
-        backend:
-          service:
-            name: nonexistent-service
-            port:
-              number: 9999
   - host: "b"
     http:
       paths:
@@ -878,13 +871,6 @@ spec:
             port:
               number: 9999
       - path: /introspect
-        pathType: Prefix
-        backend:
-          service:
-            name: nonexistent-service
-            port:
-              number: 9999
-      - path: /onboarding
         pathType: Prefix
         backend:
           service:
