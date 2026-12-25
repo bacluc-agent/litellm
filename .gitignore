@@ -3,6 +3,9 @@
 *.prov
 charts/
 
+# Local Docker Compose secrets
+.env
+
 # IDE / OS
 .idea
 .vscode
