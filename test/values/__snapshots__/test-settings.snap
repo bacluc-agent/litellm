@@ -72,6 +72,7 @@ data:
       callbacks:
       - prometheus
       log_raw_request_response: false
+      request_timeout: 600
       require_auth_for_metrics_endpoint: false
       success_callback:
       - otel
